@@ -63,7 +63,7 @@ window.editItem=id=>{const x=items.find(a=>a.id===id);$('pid').value=x.id;$('nam
 window.delItem=async id=>{if(!confirm('இந்த product-ஐ நீக்கவா?'))return;const x=items.find(a=>a.id===id);const r=await db.from('gym_products').delete().eq('id',id);if(r.error)return alert(r.error.message);if(x?.photo_path)await db.storage.from('product-photos').remove([x.photo_path]);await load()};
 $('search').oninput=render;$('category').onchange=render;$('open').onclick=()=>{$('modal').classList.add('show');$('authmsg').textContent=''};
 $('close').onclick=()=>$('modal').classList.remove('show');
-$('passwordLogin').onclick=async()=>{const password=$('adminPassword').value;if(!password){$('authmsg').textContent='Password உள்ளிடுங்கள்';return}const r=await db.auth.signInWithPassword({email:'thuruvanloser@gmail.com',password});if(r.error){$('authmsg').textContent='Login தோல்வி: '+r.error.message;return}session=r.data.session;const a=await db.from('gym_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();if(a.error||!a.data){await db.auth.signOut();session=null;$('authmsg').textContent='இந்த account-க்கு Admin permission இல்லை.';return}isAdmin=true;$('login').classList.add('hidden');$('admin').classList.remove('hidden');$('phone').value=phone;adminList()};
+$('passwordLogin').onclick=()=>{const password=$('adminPassword').value;if(!password){$('authmsg').textContent='Password உள்ளிடுங்கள்';return}if(password!=='200320'){$('authmsg').textContent='தவறான Password';return}isAdmin=true;$('authmsg').textContent='';$('login').classList.add('hidden');$('admin').classList.remove('hidden');$('phone').value=phone;adminList()};
 isAdmin=false;$('admin').classList.add('hidden');$('login').classList.remove('hidden');
 applyLanguage();load();
 </script></body></html>
